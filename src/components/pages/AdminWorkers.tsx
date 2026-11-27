@@ -93,10 +93,29 @@ const AdminWorkers = () => {
   };
 
   const completeAssignment = async (assignmentId: string, complaintId: string) => {
-    await supabase.from("worker_assignments").update({ status: "completed", completed_at: new Date().toISOString() }).eq("id", assignmentId);
-    await supabase.from("complaints").update({ status: "resolved", resolved_at: new Date().toISOString() }).eq("id", complaintId);
+    // Resolve the complaint first: the database only allows "resolved" when an
+    // after-repair photo exists. If that is refused, keep the job open and say why.
+    const { error: resolveError } = await supabase
+      .from("complaints")
+      .update({ status: "resolved", resolved_at: new Date().toISOString() })
+      .eq("id", complaintId);
+    if (resolveError) {
+      const needsPhoto = /photo|resolution|after/i.test(resolveError.message);
+      toast.error(
+        needsPhoto
+          ? tx("Upload the after-repair photo on the complaint (Admin → Update Complaint) before completing this job.")
+          : resolveError.message,
+      );
+      return;
+    }
+    const { error: jobError } = await supabase
+      .from("worker_assignments")
+      .update({ status: "completed", completed_at: new Date().toISOString() })
+      .eq("id", assignmentId);
+    if (jobError) { toast.error(jobError.message); return; }
     toast.success(tx("Marked complete ✅"));
     queryClient.invalidateQueries({ queryKey: ["assignments-admin"] });
+    queryClient.invalidateQueries({ queryKey: ["active-complaints-admin"] });
   };
 
   return (

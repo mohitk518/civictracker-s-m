@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { getCaller, isStaff, canManageCity, sanitizeChat, jsonError, enforceAiQuota } from "@/lib/api-guard";
 import { createClient } from "@supabase/supabase-js";
+import { aiConfig } from "@/lib/ai-config";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
@@ -28,8 +29,9 @@ const handler = async (req: Request): Promise<Response> => {
       });
     }
 
-    const AI_KEY = (process.env["AI_GATEWAY_API_KEY"] ?? process.env["VERCEL_OIDC_TOKEN"]);
-    if (!AI_KEY) throw new Error("AI gateway is not configured");
+    const AI = aiConfig();
+    const AI_KEY = AI?.key;
+    if (!AI_KEY) throw new Error("AI is not configured");
 
     // Fetch recent complaints for context
     const supabaseUrl = process.env["SUPABASE_URL"]!;
@@ -73,14 +75,14 @@ Guidelines:
     : "Reply in English unless the user clearly writes in Hindi."}
 - Keep responses under 200 words unless asked for detail`;
 
-    const response = await fetch("https://ai-gateway.vercel.sh/v1/chat/completions", {
+    const response = await fetch(AI!.url, {
       method: "POST",
       headers: {
         Authorization: `Bearer ${AI_KEY}`,
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        model: "openai/gpt-4o-mini",
+        model: AI!.model,
         messages: [
           { role: "system", content: systemPrompt },
           ...messages,

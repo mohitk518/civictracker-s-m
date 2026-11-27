@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { createClient } from "@supabase/supabase-js";
 import { getCaller, isStaff } from "@/lib/api-guard";
 import { authorizeWebhook, cleanWhatsAppInput } from "@/lib/whatsapp-guard";
+import { aiConfig } from "@/lib/ai-config";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
@@ -91,7 +92,8 @@ const handler = async (req: Request): Promise<Response> => {
     }
 
     // Use AI to extract structured complaint data
-    const AI_KEY = (process.env["AI_GATEWAY_API_KEY"] ?? process.env["VERCEL_OIDC_TOKEN"]);
+    const AI = aiConfig();
+    const AI_KEY = AI?.key;
     let title = body.slice(0, 60) || "WhatsApp complaint";
     let description = body || "Submitted via WhatsApp";
     let category = "other";
@@ -99,11 +101,11 @@ const handler = async (req: Request): Promise<Response> => {
 
     if (AI_KEY && body.trim().length > 5) {
       try {
-        const aiResp = await fetch("https://ai-gateway.vercel.sh/v1/chat/completions", {
+        const aiResp = await fetch(AI!.url, {
           method: "POST",
           headers: { Authorization: `Bearer ${AI_KEY}`, "Content-Type": "application/json" },
           body: JSON.stringify({
-            model: "openai/gpt-4o-mini",
+            model: AI!.model,
             messages: [
               { role: "system", content: "Extract a civic complaint from this WhatsApp message. Translate non-English to English." },
               { role: "user", content: body },

@@ -124,15 +124,17 @@ const Admin = () => {
   const updateMutation = useMutation({
     mutationFn: async () => {
       if (!selectedComplaint || !user) return;
+      if (newStatus === "resolved" && !afterPhoto && !selectedComplaint.after_photo_url) {
+        throw new Error(tx("An after-repair photo is required to mark this complaint Resolved."));
+      }
       let afterPhotoUrl: string | null = null;
       if (afterPhoto) {
         const checked = await validatePhotoFile(afterPhoto);
         if ("error" in checked) throw new Error(checked.error);
         const filePath = `${user.id}/after-${Date.now()}.${checked.ext}`;
         const { error: uploadError } = await supabase.storage.from("complaint-photos").upload(filePath, afterPhoto, { contentType: checked.mime });
-        if (!uploadError) {
-          afterPhotoUrl = photoUrlFor(filePath);
-        }
+        if (uploadError) throw new Error(tx("Photo upload failed:") + " " + uploadError.message);
+        afterPhotoUrl = photoUrlFor(filePath);
       }
       const updates: any = { status: newStatus, updated_at: new Date().toISOString() };
       if (newStatus === "resolved") updates.resolved_at = new Date().toISOString();
@@ -157,7 +159,11 @@ const Admin = () => {
         type: "complaint_update",
       });
     },
+    onError: (error: any) => {
+      toast.error(tx("Update failed:") + " " + (error?.message || tx("Unknown error")));
+    },
     onSuccess: () => {
+      toast.success(tx("Complaint updated"));
       queryClient.invalidateQueries({ queryKey: ["admin-complaints"] });
       setSelectedComplaint(null); setNote(""); setNewStatus("in-progress"); setAfterPhoto(null); setAfterPhotoPreview(null);
     },

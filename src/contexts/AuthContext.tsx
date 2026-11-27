@@ -30,9 +30,18 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
     const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
       setSession(session);
-      if (event === "SIGNED_IN") {
-        // server ignores this for non-admins; recorded in the protected audit log
-        setTimeout(() => { supabase.rpc("log_session_event" as any, { _event: "login" }).then(() => {}); }, 0);
+      if (event === "SIGNED_IN" && session?.user) {
+        // Supabase also fires SIGNED_IN when an existing session is restored on page
+        // load or tab focus. Log only once per real sign-in (last_sign_in_at changes
+        // only on an actual login), so the audit log has no duplicate rows.
+        const key = `ct_login_logged:${session.user.id}:${session.user.last_sign_in_at ?? ""}`;
+        let already = false;
+        try { already = localStorage.getItem(key) === "1"; } catch { /* storage unavailable */ }
+        if (!already) {
+          try { localStorage.setItem(key, "1"); } catch { /* storage unavailable */ }
+          // server ignores this for non-admins; recorded in the protected audit log
+          setTimeout(() => { supabase.rpc("log_session_event" as any, { _event: "login" }).then(() => {}); }, 0);
+        }
       }
     });
 

@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { getCaller, isStaff, canManageCity, sanitizeChat, jsonError, enforceAiQuota } from "@/lib/api-guard";
 import { createClient } from "@supabase/supabase-js";
+import { aiConfig } from "@/lib/ai-config";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
@@ -19,8 +20,9 @@ const handler = async (req: Request): Promise<Response> => {
 
 
   try {
-    const AI_KEY = (process.env["AI_GATEWAY_API_KEY"] ?? process.env["VERCEL_OIDC_TOKEN"]);
-    if (!AI_KEY) throw new Error("AI gateway is not configured");
+    const AI = aiConfig();
+    const AI_KEY = AI?.key;
+    if (!AI_KEY) throw new Error("AI is not configured");
 
     let language: string | undefined;
     try {
@@ -74,14 +76,14 @@ ${lang === "hi"
   ? "IMPORTANT: Write every human-readable text field ('insight' and 'summary') in natural, fluent Hindi using Devanagari script. Keep the 'trend' enum values exactly as 'rising'/'stable'/'declining' in English, but translate all descriptive text into Hindi."
   : "Write all human-readable text in English."}`;
 
-    const response = await fetch("https://ai-gateway.vercel.sh/v1/chat/completions", {
+    const response = await fetch(AI!.url, {
       method: "POST",
       headers: {
         Authorization: `Bearer ${AI_KEY}`,
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        model: "openai/gpt-4o-mini",
+        model: AI!.model,
         messages: [{ role: "user", content: prompt }],
         tools: [{
           type: "function",
