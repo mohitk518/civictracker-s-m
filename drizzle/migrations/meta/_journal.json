@@ -1,0 +1,195 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1793860393852,
+      "tag": "0000_civic_base_schema",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1793860462396,
+      "tag": "0001_civic_departments_workers_cities",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1793860521141,
+      "tag": "0002_civic_functions_and_grants",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1793861291735,
+      "tag": "0003_prototype_wards_routing_fieldworkers",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1793861415946,
+      "tag": "0004_link_worker_account",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1793861597684,
+      "tag": "0005_protect_complaint_status",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1793863760249,
+      "tag": "0006_set_main_admin",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1793864702922,
+      "tag": "0007_root_super_admin_hierarchy",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1793865566299,
+      "tag": "0008_dynamic_city_onboarding",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1793865713835,
+      "tag": "0009_departments_unique_per_city",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1793866556570,
+      "tag": "0010_gps_wards_city_routing_applications",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1793867926514,
+      "tag": "0011_escalation_scores_merging",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1793878737516,
+      "tag": "0012_grant_read_new_complaint_columns",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1793879209462,
+      "tag": "0013_fix_complaint_id_truncation",
+      "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1793880110822,
+      "tag": "0014_grant_read_department_city",
+      "breakpoints": true
+    },
+    {
+      "idx": 15,
+      "version": "7",
+      "when": 1793893229746,
+      "tag": "0015_lock_profile_points_columns",
+      "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "7",
+      "when": 1793893894374,
+      "tag": "0016_fix_home_city_regex",
+      "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1793895101194,
+      "tag": "0017_secure_photos_ownership_anonymity",
+      "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1793895991880,
+      "tag": "0018_anonymous_identity_reveal",
+      "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1793897506889,
+      "tag": "0019_scope_complaint_insert_policy",
+      "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1793899628063,
+      "tag": "0020_sa05_sa06_whatsapp_policy_and_ai_rate_limit",
+      "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "7",
+      "when": 1793900507402,
+      "tag": "0021_sa06_rolling_ai_rate_limit",
+      "breakpoints": true
+    },
+    {
+      "idx": 22,
+      "version": "7",
+      "when": 1793938321441,
+      "tag": "0022_deep_security_rewards_and_public_access",
+      "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "7",
+      "when": 1793938371582,
+      "tag": "0023_explicit_private_security_table_grants",
+      "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "7",
+      "when": 1793938527640,
+      "tag": "0024_private_notification_authorization_helper",
+      "breakpoints": true
+    },
+    {
+      "idx": 25,
+      "version": "7",
+      "when": 1793938809477,
+      "tag": "0025_worker_link_city_consistency",
+      "breakpoints": true
+    },
+    {
+      "idx": 26,
+      "version": "7",
+      "when": 1793940859345,
+      "tag": "0026_restrict_public_achievement_and_worker_reads",
+      "breakpoints": true
+    }
+  ]
+}
