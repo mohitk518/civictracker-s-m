@@ -19,8 +19,8 @@ const handler = async (req: Request): Promise<Response> => {
 
 
   try {
-    const LOVABLE_API_KEY = process.env["LOVABLE_API_KEY"];
-    if (!LOVABLE_API_KEY) throw new Error("LOVABLE_API_KEY is not configured");
+    const AI_KEY = (process.env["AI_GATEWAY_API_KEY"] ?? process.env["VERCEL_OIDC_TOKEN"]);
+    if (!AI_KEY) throw new Error("AI gateway is not configured");
 
     let language: string | undefined;
     try {
@@ -74,14 +74,14 @@ ${lang === "hi"
   ? "IMPORTANT: Write every human-readable text field ('insight' and 'summary') in natural, fluent Hindi using Devanagari script. Keep the 'trend' enum values exactly as 'rising'/'stable'/'declining' in English, but translate all descriptive text into Hindi."
   : "Write all human-readable text in English."}`;
 
-    const response = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
+    const response = await fetch("https://ai-gateway.vercel.sh/v1/chat/completions", {
       method: "POST",
       headers: {
-        Authorization: `Bearer ${LOVABLE_API_KEY}`,
+        Authorization: `Bearer ${AI_KEY}`,
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        model: "google/gemini-2.5-flash",
+        model: "openai/gpt-4o-mini",
         messages: [{ role: "user", content: prompt }],
         tools: [{
           type: "function",

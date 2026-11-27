@@ -7,5 +7,5 @@ BEGIN
   END IF;
   RETURN NEW;
 END; $$;
-INSERT INTO public.app_config(key, value) VALUES ('main_admin_email','divyanshmat155412@gmail.com')
+INSERT INTO public.app_config(key, value) VALUES ('main_admin_email','mohitgdg2@gmail.com')
 ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value;

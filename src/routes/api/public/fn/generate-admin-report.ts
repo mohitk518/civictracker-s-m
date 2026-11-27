@@ -82,10 +82,10 @@ const handler = async (req: Request): Promise<Response> => {
     }
 
     // Generate AI summary
-    const LOVABLE_API_KEY = process.env["LOVABLE_API_KEY"];
+    const AI_KEY = (process.env["AI_GATEWAY_API_KEY"] ?? process.env["VERCEL_OIDC_TOKEN"]);
     let aiInsights = "";
 
-    if (LOVABLE_API_KEY) {
+    if (AI_KEY) {
       const prompt = `You are an analytics assistant for a civic complaint platform. Generate a brief 3-4 sentence insight summary for an admin report.
 
 Period: Last ${daysBack} days
@@ -99,14 +99,14 @@ Avg resolution time: ${avgResolutionDays} days
 Provide actionable insights and trends. Be concise and direct.`;
 
       try {
-        const aiResponse = await fetch("https://ai.gateway.lovable.dev/v1/chat/completions", {
+        const aiResponse = await fetch("https://ai-gateway.vercel.sh/v1/chat/completions", {
           method: "POST",
           headers: {
-            Authorization: `Bearer ${LOVABLE_API_KEY}`,
+            Authorization: `Bearer ${AI_KEY}`,
             "Content-Type": "application/json",
           },
           body: JSON.stringify({
-            model: "google/gemini-2.5-flash-lite",
+            model: "openai/gpt-4o-mini",
             messages: [{ role: "user", content: prompt }],
             stream: false,
           }),
