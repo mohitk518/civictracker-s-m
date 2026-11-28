@@ -19,7 +19,7 @@ export function aiConfig(): AiConfig | null {
     return {
       url: GEMINI_URL,
       key: gemini,
-      model: process.env["GEMINI_MODEL"] || "gemini-2.5-flash",
+      model: process.env["GEMINI_MODEL"] || "gemini-3.5-flash-lite",
       provider: "gemini",
     };
   }
