@@ -2,14 +2,14 @@
 
 **Every Complaint Tracked. Every Fix Proven.**
 
-Team SANT (Mohit Katara, team lead; Divyansh Mathur) · Unstop CodeQuest 2026 · Pilot city: Ratlam, Madhya Pradesh
+Team SANT (Mohit Katara, team lead; Divyansh Mathur) · Pilot city: Ratlam, Madhya Pradesh
 
 Civic Tracker is a mobile-first, multilingual web platform where citizens report civic problems (garbage, broken roads, waterlogging, streetlights and more) by text, photo or voice, and city officials resolve them in public view. Google Gemini reads every request, suggests the category and priority, answers questions in the citizen's language, and turns the data into hotspots, trend forecasts and reports for planners.
 
 - **Live prototype:** https://civictracker-s-m.vercel.app (Scorecard: https://civictracker-s-m.vercel.app/scorecard)
 - **Test report:** [docs/END_TO_END_TEST_REPORT.md](docs/END_TO_END_TEST_REPORT.md)
 - **Latest authorized security remediation:** [results, shared-Live impact, integrity and GitHub limitations](docs/FINAL_AUTHORIZED_SECURITY_REMEDIATION.md); [emergency rollback SQL](docs/D1_D4_PUBLIC_ACCESS_ROLLBACK.sql). Includes 26 migrations, daily reward caps, same-city worker opt-in and restricted public data. Compatible code is not yet published.
-- **Hackathon track:** Problem Statement 01, AI for Digital Public Infrastructure & Governance (Theme: Innovation)
+- **Theme:** AI for Digital Public Infrastructure & Governance
 
 ---
 
@@ -36,7 +36,7 @@ Maps in this build use Leaflet with OpenStreetMap data. Google Maps, Firebase an
 
 ---
 
-## New in Round 3 (Final Build)
+## Latest features
 
 **City Accountability Scorecard** (`/scorecard`), a public, proof-based report card for every city and department:
 
@@ -104,7 +104,7 @@ Status as verified on 5 November 2026 (see the test report for evidence).
 |---|---|
 | **Tested end to end** | Photo complaint with GPS, automatic city/ward/zone detection, department routing with deadline, AI photo category suggestion (citizen must accept), duplicate warning, City Admin merge and undo, worker assignment, field-worker jobs page, after-repair photo required to resolve, public tracking with before/after proof, rating, notification bell, Hindi interface, city isolation and role security |
 | **Tested by automated scripts only** | Automatic escalation (L1 officer, L2 City Admin, L3 Super Admin), Public Accountability Score formula, City Admin applications, new-city onboarding |
-| **Built, not re-tested in this round** | Hindi/English voice input with confirmation, Civic AI chat, trend predictions, AI admin reports, polls, rewards store, leaderboard, heatmap, offline drafts, CSV/PDF export, posters with QR codes |
+| **Built, not re-tested in the latest test run** | Hindi/English voice input with confirmation, Civic AI chat, trend predictions, AI admin reports, polls, rewards store, leaderboard, heatmap, offline drafts, CSV/PDF export, posters with QR codes |
 | **Needs external setup** | Real SMS (Twilio keys), real WhatsApp intake (business number; built-in simulator works without it), email reports |
 | **Demonstration data** | Ratlam ward boundaries are demo data, not official boundaries |
 
